@@ -5,6 +5,8 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
 #include "Logging/LogMacros.h"
+#include "Containers/Queue.h"
+
 #include "LegoCharacterSwapCharacter.generated.h"
 
 class USpringArmComponent;
@@ -31,6 +33,9 @@ class ALegoCharacterSwapCharacter : public ACharacter
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Components", meta = (AllowPrivateAccess = "true"))
 	UCameraComponent* FollowCamera;
 	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (AllowPrivateAccess = "true"))
+	TArray<ALegoCharacterSwapCharacter*> OtherCharacters;
+
 protected:
 
 	/** Jump Input Action */
@@ -48,6 +53,10 @@ protected:
 	/** Mouse Look Input Action */
 	UPROPERTY(EditAnywhere, Category="Input")
 	UInputAction* MouseLookAction;
+	
+	/** Swap Character Input Action */
+	UPROPERTY(EditAnywhere, Category="Input")
+	UInputAction* SwapCharacterAction;
 
 public:
 
@@ -66,6 +75,9 @@ protected:
 
 	/** Called for looking input */
 	void Look(const FInputActionValue& Value);
+	
+	/** Called for swapping characters */
+	void SwapCharacters(const FInputActionValue& Value);
 
 public:
 

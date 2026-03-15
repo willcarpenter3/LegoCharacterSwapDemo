@@ -12,6 +12,9 @@
 #include "InputActionValue.h"
 #include "LegoCharacterSwap.h"
 
+#define print(text) if (GEngine) GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Green, TEXT(text), true);
+
+
 ALegoCharacterSwapCharacter::ALegoCharacterSwapCharacter()
 {
 	// Set size for collision capsule
@@ -65,6 +68,9 @@ void ALegoCharacterSwapCharacter::SetupPlayerInputComponent(UInputComponent* Pla
 
 		// Looking
 		EnhancedInputComponent->BindAction(LookAction, ETriggerEvent::Triggered, this, &ALegoCharacterSwapCharacter::Look);
+		
+		//Swapping Characters
+		EnhancedInputComponent->BindAction(SwapCharacterAction, ETriggerEvent::Triggered, this, &ALegoCharacterSwapCharacter::SwapCharacters);
 	}
 	else
 	{
@@ -130,4 +136,25 @@ void ALegoCharacterSwapCharacter::DoJumpEnd()
 {
 	// signal the character to stop jumping
 	StopJumping();
+}
+	 
+void ALegoCharacterSwapCharacter::SwapCharacters(const FInputActionValue& Value)
+{
+	print("Trying to Swap Characters");
+	
+	if (OtherCharacters.IsEmpty())
+	{
+		//TODO play "fail" sound here, maybe screenshake
+		return;
+	}
+	
+	//Handle Array Update
+	ALegoCharacterSwapCharacter* NewCharacter = OtherCharacters[0];
+	OtherCharacters.RemoveAt(0);
+	OtherCharacters.Add(NewCharacter);
+	
+	AController* MyController = GetController();
+	MyController->UnPossess();
+	MyController->Possess(NewCharacter);
+	
 }
