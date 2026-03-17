@@ -6,6 +6,7 @@
 #include "GameFramework/GameModeBase.h"
 #include "LegoCharacterSwapGameMode.generated.h"
 
+class ALegoCharacterSwapCharacter;
 /**
  *  Simple GameMode for a third person game
  */
@@ -18,6 +19,9 @@ public:
 	
 	/** Constructor */
 	ALegoCharacterSwapGameMode();
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (AllowPrivateAccess = "true"))
+	TArray<ALegoCharacterSwapCharacter*> OtherCharacters;
 };
 
 

@@ -5,10 +5,10 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
 #include "Logging/LogMacros.h"
-#include "Containers/Queue.h"
 
 #include "LegoCharacterSwapCharacter.generated.h"
 
+class ALegoCharacterSwapGameMode;
 class USpringArmComponent;
 class UCameraComponent;
 class UInputAction;
@@ -32,9 +32,6 @@ class ALegoCharacterSwapCharacter : public ACharacter
 	/** Follow camera */
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Components", meta = (AllowPrivateAccess = "true"))
 	UCameraComponent* FollowCamera;
-	
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (AllowPrivateAccess = "true"))
-	TArray<ALegoCharacterSwapCharacter*> OtherCharacters;
 
 protected:
 
@@ -57,6 +54,9 @@ protected:
 	/** Swap Character Input Action */
 	UPROPERTY(EditAnywhere, Category="Input")
 	UInputAction* SwapCharacterAction;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	ALegoCharacterSwapGameMode* GameModeRef;
 
 public:
 
@@ -105,4 +105,3 @@ public:
 	/** Returns FollowCamera subobject **/
 	FORCEINLINE class UCameraComponent* GetFollowCamera() const { return FollowCamera; }
 };
-

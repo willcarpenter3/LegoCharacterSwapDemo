@@ -11,6 +11,7 @@
 #include "EnhancedInputSubsystems.h"
 #include "InputActionValue.h"
 #include "LegoCharacterSwap.h"
+#include "LegoCharacterSwapGameMode.h"
 
 #define print(text) if (GEngine) GEngine->AddOnScreenDebugMessage(-1, 5.0f, FColor::Green, TEXT(text), true);
 
@@ -142,19 +143,18 @@ void ALegoCharacterSwapCharacter::SwapCharacters(const FInputActionValue& Value)
 {
 	print("Trying to Swap Characters");
 	
-	if (OtherCharacters.IsEmpty())
+	if (GameModeRef && GameModeRef->OtherCharacters.IsEmpty())
 	{
 		//TODO play "fail" sound here, maybe screenshake
 		return;
 	}
 	
 	//Handle Array Update
-	ALegoCharacterSwapCharacter* NewCharacter = OtherCharacters[0];
-	OtherCharacters.RemoveAt(0);
-	OtherCharacters.Add(NewCharacter);
+	ALegoCharacterSwapCharacter* NewCharacter = GameModeRef->OtherCharacters[0];
+	GameModeRef->OtherCharacters.RemoveAt(0, 1, EAllowShrinking::Yes);
+	GameModeRef->OtherCharacters.Add(NewCharacter);
 	
 	AController* MyController = GetController();
-	MyController->UnPossess();
+	// MyController->UnPossess();
 	MyController->Possess(NewCharacter);
-	
 }
