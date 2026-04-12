@@ -22,6 +22,9 @@ public:
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (AllowPrivateAccess = "true"))
 	TArray<ALegoCharacterSwapCharacter*> OtherCharacters;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (AllowPrivateAccess = "true"))
+	ALegoCharacterSwapCharacter* CurrentPlayerCharacter;
 };
 
 

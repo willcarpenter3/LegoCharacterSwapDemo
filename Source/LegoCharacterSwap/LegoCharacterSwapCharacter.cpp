@@ -157,4 +157,6 @@ void ALegoCharacterSwapCharacter::SwapCharacters(const FInputActionValue& Value)
 	AController* MyController = GetController();
 	// MyController->UnPossess();
 	MyController->Possess(NewCharacter);
+	
+	GameModeRef->CurrentPlayerCharacter = NewCharacter;
 }
